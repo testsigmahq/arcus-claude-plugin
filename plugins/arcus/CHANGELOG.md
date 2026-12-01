@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1
+
+- **Datasets from a file.** `arcus project datasets upload <name> --file <path>` is in the command table and in `push`: it replaces a dataset's rows with a file, reads the key from `ARCUS_API_KEY`, and needs a CLI that has the command (`arcus help --json` says). Only text and the document tests changed.
+
 ## 0.12.0
 
 The plugin describes Arcus CLI 0.3.0. Every skill needs Arcus CLI 0.3.0 or later. Only text and the document tests changed.

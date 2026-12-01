@@ -39,6 +39,7 @@ A command that could not do its work writes one failure object on stderr: `ok: f
 | Push a new case | `arcus test push <path> --new` | qi | yes | `push` |
 | Push a new case with no issue | `arcus test push <path> --new --unmapped [--issue <KEY>]` | qi | yes | `push` |
 | Move a file to another case | `arcus test push <path> --rebind <id>` | qi | yes | `push` |
+| Replace the rows of a project's dataset with a `.csv`, `.xlsx` or `.json` file (creates the dataset when there is none) | `arcus project datasets upload <name> --file <path>` | both | no: an account API key in `ARCUS_API_KEY` | `push` |
 | Name the agent session that wrote the tests (or set `ARCUS_AGENT_SESSION_ID`) | `arcus test push [paths] --agent-session-id <id>` | qi | yes | `push` |
 
 | Show where files stand | `arcus test status [paths]` | both | qi: yes. direct: no | `sync` |

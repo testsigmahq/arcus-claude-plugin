@@ -71,6 +71,9 @@ CLI_SURFACE = {
     "project sources remove": {"--project"},
     "project mode show": {"--project"},
     "project mode set": {"--project", "--dry-run"},
+    "project datasets upload": {
+        "--file", "--project", "--api-key", "--url", "--sheet", "--json-path", "--no-header", "--delimiter",
+    },
     "test check": {"--path", "--platform", "--project"},
     "test fmt": {"--check", "--project"},
     "docs list": {"--all", "--project"},
@@ -102,7 +105,7 @@ GLOBAL_FLAGS = {"--json", "--help", "--version"}
 
 #: Every command is `arcus <entity> <command>`. `arcus help --json` prints the full tree: it is the source of truth.
 COMMAND = re.compile(
-    r"\barcus (auth (?:login|logout|status)|project (?:list|init|mode (?:show|set)|(?:platforms|sources) (?:list|add|remove))|test (?:check|fmt|run|push|pull|status|accept|attach|detach)|issue (?:show|verify)|case show|docs (?:list|show)|browser list|device list|config (?:show|set|unset))\b([^\n`]*)"
+    r"\barcus (auth (?:login|logout|status)|project (?:list|init|mode (?:show|set)|(?:platforms|sources) (?:list|add|remove)|datasets upload)|test (?:check|fmt|run|push|pull|status|accept|attach|detach)|issue (?:show|verify)|case show|docs (?:list|show)|browser list|device list|config (?:show|set|unset))\b([^\n`]*)"
 )
 FLAG = re.compile(r"(?<![\w-])(--[a-z][a-z-]*)")
 
