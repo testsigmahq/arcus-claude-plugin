@@ -113,6 +113,10 @@ Automation turned off in Arcus is for a project admin. Never change project sett
 
 Some accounts keep no versions of a case. Answers then say `versioning: "off"`. This is a normal working mode, not an error. Push works, for a bound file and for a new case with `--new`. A push replaces the automated part of the case. The manual steps stay. There is no version number, no base, no conflict check and no history. The last push wins. Say this before the yes.
 
+## Test data from a file
+
+`arcus project datasets upload <name> --file <path>` replaces the rows of the project's dataset `<name>` with the file, and creates the dataset when there is none. It is not a push of tests and does not use the sign-in: it reads an account API key from the `ARCUS_API_KEY` environment variable. Never put the key in the command, and never ask the user to paste it into the chat or a file. If it is not set, the user sets it in their own shell or pipeline secrets. Your CLI may not have the command yet: `arcus help --json` says. Replacing rows changes what every later run reads, so ask before you run it. Exit `1` with `DS_SCHEMA_MISMATCH` means the file's columns differ from the dataset's. When Arcus names them, the refusal lists the dataset's columns the file lacks (`missing`) and the file's columns the dataset lacks (`added`); when both lists are empty, compare the file's header with the dataset's columns. The user decides which side changes. It usually runs as a pipeline step, before the runs that read the dataset.
+
 ## Never
 
 - Push without a dry run and a yes for this push, or read `summary` as the outcome.
